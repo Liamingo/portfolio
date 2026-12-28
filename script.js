@@ -9,4 +9,7 @@ addEventListener('scroll',prog,{passive:true});prog();
 
 // la ville bouge un peu avec la souris
 if(!calme)all('.hero').forEach(h=>h.addEventListener('pointermove',e=>{const c=$('.city',h);c.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3))}));
+
+// pas de lecture automatique si l'utilisateur préfère moins d'animations
+if(calme)all('video').forEach(v=>{v.autoplay=false;v.pause()});
 }
